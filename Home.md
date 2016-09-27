@@ -1,6 +1,7 @@
 # Stored Procedure Proxy
 
-To call a stored procedure you need to do two things
+To call a stored procedure you need to do two things:
+
 1. create an interface that represents the stored procedures
 1. create and instance of the interface
 
@@ -12,6 +13,13 @@ There different ways how you can handle exceptions.
 * If the does not method declare `throws SQLException` exception translation to an UncheckedSQLException will happen.
 * If the does not method declare `throws SQLException` exception and Spring is present translation will happen using Spring `DataAccessException` hierarchy.
 
+## Connection Pooling
+
+We assume the `DataSource` you provide is a connection pooling `DataSource`.
+
+## Transactions
+
+We don't do transactions. You'll have to do transactions around the stored procedure calls either directly or indirectly through JTA or through Spring or a similar way..
 
 ## Supported Types
 
