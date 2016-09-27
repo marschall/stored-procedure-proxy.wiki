@@ -5,6 +5,19 @@ To call a stored procedure you need to do two things:
 1. create an interface that represents the stored procedures
 1. create and instance of the interface
 
+## Deriving Names
+
+We have to derive database names from Java names we differentiate between
+
+* objects: procedures, packages, schemas
+* parameters
+
+If the Java names do not match the database names then there are different options how we can derive them.
+
+### Objects
+
+### Parameters
+
 ## Exception Translation
 
 There different ways how you can handle exceptions.
