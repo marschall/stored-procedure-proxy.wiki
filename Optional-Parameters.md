@@ -1,0 +1,1 @@
+If your stored procedures have optional parameters with default values the best way to deal with them is to overload them on the Java side.
