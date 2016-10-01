@@ -18,14 +18,6 @@ If the Java names do not match the database names then there are different optio
 
 ### Parameters
 
-## Exception Translation
-
-There different ways how you can handle exceptions.
-
-* If the method declares `throws SQLException` no exception translation will happen and the original exception will be propagated.
-* If the does not method declare `throws SQLException` exception translation to an UncheckedSQLException will happen.
-* If the does not method declare `throws SQLException` exception and Spring is present translation will happen using Spring `DataAccessException` hierarchy.
-
 ## Connection Pooling
 
 We assume the `DataSource` you provide is a connection pooling `DataSource`.
