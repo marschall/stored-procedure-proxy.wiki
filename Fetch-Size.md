@@ -1,0 +1,1 @@
+For stored procedures that use a cursor to return multiple rows `@FetchSize` on the interface or method can be used to override the default JDBC fetch size.
