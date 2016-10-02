@@ -1,0 +1,5 @@
+- no support for `java.util.Date` or `java.util.Calendar`, because JDBC doesn't support it
+- no support for `BigInteger`, because JDBC doesn't support it
+- no support for `ZonedDateTime`, because JDBC doesn't support it
+- uses [@Annotations](http://www.annotatiomania.com)
+- requires some knowledge about how the database driver handles calls
