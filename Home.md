@@ -3,6 +3,15 @@ To call a stored procedure you need to do two things:
 1. create an interface that represents the stored procedures
 1. create and instance of the interface
 
+```java
+public interface TaxProcedures {
+
+  float salesTax(float subtotal);
+
+}
+
+```
+
 ## Deriving Names
 
 We have to derive database names from Java names we differentiate between
