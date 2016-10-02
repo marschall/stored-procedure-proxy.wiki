@@ -1,5 +1,3 @@
-# Stored Procedure Proxy
-
 To call a stored procedure you need to do two things:
 
 1. create an interface that represents the stored procedures
