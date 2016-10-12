@@ -39,7 +39,7 @@ public interface TaxProcedures {
 
 ## ResultSet
 
-Some JDBC drivers (e.g.. H2) don't support out parameter but return the values in a `ResultSet`, in this case add neither annotation.
+Some JDBC drivers (e.g.. H2) don't support out parameter but return the values in a `ResultSet`, in this case add neither annotation. The same is true for HSQLDB functions (HSQLDB procedures support you parameters).
 
 ```java
 public interface TaxProcedures {
