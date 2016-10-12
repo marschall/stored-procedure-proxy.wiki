@@ -38,7 +38,7 @@ public interface Demo {
 
 }
 
-Demo demo = ProcedureCallerFactory.of(Demo, dataSource)
+Demo demo = ProcedureCallerFactory.of(Demo.class, dataSource)
     .withProcedureNamingStrategy(NamingStrategy.capitalize().thenPrefix("sp_"))
     .build();
 ```
