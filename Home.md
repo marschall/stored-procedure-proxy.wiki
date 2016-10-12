@@ -80,15 +80,3 @@ The `NamingStrategy` comes with implementations of common transformations but yo
 ### Parameters
 
 Parameter names are only required should you decide by parameter name rather than parameter index. There are two options how parameter names are derived. The first is you compile with [-parameters](https://docs.oracle.com/javase/tutorial/reflect/member/methodparameterreflection.html) and optionally use a `NamingStrategy` e.g. to perfix every parameter with `p_`. The second is you annotate a parameter with `@ParameterName`.
-
-## Connection Pooling
-
-We assume the `DataSource` you provide is a connection pooling `DataSource`.
-
-## Transactions
-
-We don't do transactions. You'll have to do transactions around the stored procedure calls either directly or indirectly through JTA or through Spring or a similar way..
-
-## Supported Types
-
-All types that your JDBC driver supports through `#getObject` and `#setObject` are supported, we just delegate to the driver. Primitive types are supported and we automatically box and unbox them for you.
