@@ -4,6 +4,7 @@
  * [Result Extraction](Result-Extraction)
  * [Factory Methods](Factory-Methods)
  * [Exception Translation](Exception-Translation)
+ * [Object Lifetime](Object-Lifetime)
  * [Optional Parameters](Optional-Parameters)
  * [Dynamic Schema Names](Dynamic-Schema-Names)
  * [Fetch Size](Fetch-Size)
