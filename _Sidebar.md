@@ -11,4 +11,4 @@
  * [Database Support](Database-Support)
  * [Supported Types](Supported-Types)
  * [Not Supported](Not-Supported)
-* [Caveats](Caveats)
+ * [Caveats](Caveats)
