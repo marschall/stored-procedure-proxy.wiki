@@ -9,7 +9,7 @@
 1. Integration
  * [Connection Pooling](Connection-Pooling)
  * [Transactions](Transactions)
-1. Features
+1. [Features](Features)
  * [Database Support](Database-Support)
  * [Supported Types](Supported-Types)
  * [Not Supported](Not-Supported)
