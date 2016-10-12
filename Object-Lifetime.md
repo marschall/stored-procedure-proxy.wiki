@@ -8,7 +8,7 @@ If you use Spring we recommend you make the stored procedure interface instance 
 
 ```java
 @Configuration
-public class TaxProceduresProducer {
+public class TaxProceduresConfiguration {
 
   @Autowired
   private DataSource dataSource;
@@ -29,6 +29,7 @@ and give it the [ApplicationScoped](https://docs.oracle.com/javaee/7/api/javax/e
 ```java
 public class TaxProceduresProducer {
 
+  @Resource(name="jndi/name/of/the/DataSource")
   private DataSource dataSource;
 
   @Produces
