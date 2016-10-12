@@ -10,7 +10,6 @@ public interface TaxProcedures {
   BigDecimal salesTax(BigDecimal subtotal);
 
 }
-
 ```
 
 The instance can be created using only a `javax.sql.DataSource`
