@@ -51,6 +51,16 @@ public interface TaxProcedures {
 
 ## Ref Cursor
 
+If the stored procedure uses a ref cursor to return multiple values they can be collected into a `List`
+
+```java
+public interface DateProcedures {
+
+  @OutParameter
+  List<Date> getLeapYears();
+
+}
+```
 
 If the procedure uses out parameters then JDBC 4.2 is required to support this feature. If the driver does not support JDBC 4.2 vendor types are needed. E.g. for the OJDBC 12.1c driver or earlier the type of the out parameter has to be set to [OracleTypes#CURSOR](http://docs.oracle.com/database/121/JAJDB/oracle/jdbc/OracleTypes.html#CURSOR)
 
