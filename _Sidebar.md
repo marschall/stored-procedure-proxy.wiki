@@ -1,6 +1,7 @@
 1. [Home](Home)
 1. Usage
  * [Deriving Names](Deriving-Names)
+ * [Factory Methods](Factory-Methods)
  * [Exception Translation](Exception-Translation)
  * [Optional Parameters](Optional-Parameters)
  * [Dynamic Schema Names](Dynamic-Schema-Names)
