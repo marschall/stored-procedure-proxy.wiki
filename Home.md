@@ -49,9 +49,10 @@ public interface Demo {
   void sp_Blitz();
 
 }
-
 ```
+
 or use the `@ProcedureName` annotation
+
 ```java
 public interface Demo {
 
@@ -59,7 +60,20 @@ public interface Demo {
   void blitz();
 
 }
+```
 
+or use a `NamingStrategy`. This is most useful when you have several stored procedures that all follow the same naming convention.
+
+```java
+public interface Demo {
+
+  void blitz();
+
+}
+
+Demo demo = ProcedureCallerFactory.of(Demo, dataSource)
+    .withProcedureNamingStrategy(NamingStrategy.capitalize().thenPrefix("sp_"))
+    .build();
 ```
 
 ### Parameters
