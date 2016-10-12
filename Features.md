@@ -12,7 +12,7 @@
  - parameter names can be read from [source](https://docs.oracle.com/javase/tutorial/reflect/member/methodparameterreflection.html) (if you compile with `-parameters`)
 - integrates with Spring but does not require Spring
 - supports primitive types
-- supports Java 8 Date and Time API
+- supports Java 8 [Date and Time API](https://docs.oracle.com/javase/8/docs/api/java/time/package-summary.html)
  - if the driver supports it
 - does reflection only once per method and caches the meta data for future calls
 - interfaces can be mocked or stubbed easily for tests that don't require database access
