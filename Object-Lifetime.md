@@ -1,3 +1,46 @@
 We recommend you create one instance of the stored procedure interface and use it for the entire lifetime of your application. We do not recommend creating an instance of the stored procedure interface interface every time you  call a stored procedure.
 
 There are two reasons for this. First creating a new instance involves creating a proxy with puts pressure on [Metaspace](https://blogs.oracle.com/poonam/entry/about_g1_garbage_collector_permanent). Second we cache meta information about a call so the second time we do no longer need perform reflection and allocate fewer objects.
+
+## Spring
+
+If you use Spring we recommend you make the stored procedure interface instance a bean with the singleton scope which is the default scope.
+
+```java
+@Configuration
+public class TaxProceduresProducer {
+
+  @Autowired
+  private DataSource dataSource;
+
+  @Bean
+  public TaxProcedures taxProcedures() {
+    return ProcedureCallerFactory.build(TaxProcedures.class, dataSource);
+  }
+  
+
+}
+``` 
+
+## CDI
+
+and give it the [ApplicationScoped](https://docs.oracle.com/javaee/7/api/javax/enterprise/context/ApplicationScoped.html) scope.
+
+```java
+public class TaxProceduresProducer {
+
+  private DataSource dataSource;
+
+  @Produces
+  @ApplicationScoped
+  public TaxProcedures taxProcedures() {
+    return ProcedureCallerFactory.build(TaxProcedures.class, dataSource);
+  }
+  
+
+}
+``` 
+
+## Guice
+
+[Singleton](https://docs.oracle.com/javaee/7/api/javax/inject/Singleton.html)
