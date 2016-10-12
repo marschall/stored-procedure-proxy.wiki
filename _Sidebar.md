@@ -5,5 +5,6 @@
 * [Fetch Size](Fetch-Size)
 * [Database Support](Database-Support)
 * [Connection Pooling](Connection-Pooling)
+* [Transactions](Transactions)
 * [Not Supported](Not-Supported)
 * [Caveats](Caveats)
