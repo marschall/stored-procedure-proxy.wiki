@@ -19,7 +19,9 @@ public class TaxProceduresConfiguration {
   }
 
 }
-``` 
+```
+
+If you're using Spring XML configuration you'll probably have to use a factory method or even factory bean.
 
 ## CDI
 
