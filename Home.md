@@ -76,6 +76,8 @@ Demo demo = ProcedureCallerFactory.of(Demo, dataSource)
     .build();
 ```
 
+The `NamingStrategy` comes with implementations of common transformations but you can also implement you own.
+
 ### Parameters
 
 Parameter names are only required should you decide by parameter name rather than parameter index. There are two options how parameter names are derived. The first is you compile with [-parameters](https://docs.oracle.com/javase/tutorial/reflect/member/methodparameterreflection.html) and optionally use a `NamingStrategy` e.g. to perfix every parameter with `p_`. The second is you annotate a parameter with `@ParameterName`.
