@@ -24,7 +24,7 @@ public class TaxProceduresConfiguration {
 
 ## CDI
 
-and give it the [ApplicationScoped](https://docs.oracle.com/javaee/7/api/javax/enterprise/context/ApplicationScoped.html) scope.
+If you use CDI we recommend you make the stored procedure interface instance [ApplicationScoped](https://docs.oracle.com/javaee/7/api/javax/enterprise/context/ApplicationScoped.html).
 
 ```java
 public class TaxProceduresProducer {
