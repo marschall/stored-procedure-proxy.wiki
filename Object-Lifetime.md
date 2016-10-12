@@ -17,7 +17,6 @@ public class TaxProceduresConfiguration {
   public TaxProcedures taxProcedures() {
     return ProcedureCallerFactory.build(TaxProcedures.class, dataSource);
   }
-  
 
 }
 ``` 
@@ -37,11 +36,26 @@ public class TaxProceduresProducer {
   public TaxProcedures taxProcedures() {
     return ProcedureCallerFactory.build(TaxProcedures.class, dataSource);
   }
-  
 
 }
 ``` 
 
 ## Guice
 
-[Singleton](https://docs.oracle.com/javaee/7/api/javax/inject/Singleton.html)
+If you use Guice we recommend you make the stored procedure interface instance
+[Singleton](https://docs.oracle.com/javaee/7/api/javax/inject/Singleton.html) scoped.
+
+```java
+public class TaxProceduresModule extends AbstractModule  {
+
+  @Inject
+  private DataSource dataSource;
+
+  @Provides
+  @Singleton
+  public TaxProcedures taxProcedures() {
+    return ProcedureCallerFactory.build(TaxProcedures.class, dataSource);
+  }
+
+}
+``` 
