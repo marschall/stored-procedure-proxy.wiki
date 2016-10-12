@@ -1,6 +1,7 @@
 1. [Home](Home)
 1. Usage
  * [Deriving Names](Deriving-Names)
+ * [Result Extraction](Result-Extraction)
  * [Factory Methods](Factory-Methods)
  * [Exception Translation](Exception-Translation)
  * [Optional Parameters](Optional-Parameters)
