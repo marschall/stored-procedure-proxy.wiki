@@ -4,5 +4,6 @@
 * [Dynamic Schema Names](Dynamic-Schema-Names)
 * [Fetch Size](Fetch-Size)
 * [Database Support](Database-Support)
+* [Connection Pooling](Connection-Pooling)
 * [Not Supported](Not-Supported)
 * [Caveats](Caveats)
