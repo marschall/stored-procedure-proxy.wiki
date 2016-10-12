@@ -1,0 +1,1 @@
+We assume the `DataSource` you provide is a connection pooling `DataSource`.
