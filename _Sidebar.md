@@ -1,5 +1,6 @@
 [Home](Home)
 * Usage
+ * [Deriving Names](Deriving-Names)
  * [Exception Translation](Exception-Translation)
  * [Optional Parameters](Optional-Parameters)
  * [Dynamic Schema Names](Dynamic-Schema-Names)
