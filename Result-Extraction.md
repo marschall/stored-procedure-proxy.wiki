@@ -50,3 +50,8 @@ public interface TaxProcedures {
 ```
 
 ## Ref Cursor
+
+
+If the procedure uses out parameters then JDBC 4.2 is required to support this feature. If the driver does not support JDBC 4.2 vendor types are needed. E.g. for the OJDBC 12.1c driver or earlier the type of the out parameter has to be set to [OracleTypes#CURSOR](http://docs.oracle.com/database/121/JAJDB/oracle/jdbc/OracleTypes.html#CURSOR)
+
+MySQL implicitly supports ref cursors but not via out parameters. In this case simply leave out the `@OutParameter` and `@ReturnValue` annotations as the driver returns it as a `ResultSet`.
