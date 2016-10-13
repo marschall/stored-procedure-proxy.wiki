@@ -15,6 +15,7 @@
  - if the driver supports it
 - does reflection only once per method and caches the meta data for future calls
 - interfaces can be mocked or stubbed easily for tests that don't require database access
+- allows controlling the fetch size for procedures that return `ResultSet`s (eg. ref cursors)
 - integrates with Spring but does not require Spring
 - no dependencies, Spring is merely an [optional dependency](https://maven.apache.org/guides/introduction/introduction-to-optional-and-excludes-dependencies.html)
 - no bytecode parsing
