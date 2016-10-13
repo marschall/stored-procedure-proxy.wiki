@@ -8,6 +8,7 @@
  * [Optional Parameters](Optional-Parameters)
  * [Dynamic Schema Names](Dynamic-Schema-Names)
  * [Fetch Size](Fetch-Size)
+ * [Testing](Testing)
 1. Integration
  * [Connection Pooling](Connection-Pooling)
  * [Transactions](Transactions)
