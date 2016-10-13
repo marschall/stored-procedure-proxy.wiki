@@ -19,4 +19,5 @@
 - no dependencies, Spring is merely an [optional dependency](https://maven.apache.org/guides/introduction/introduction-to-optional-and-excludes-dependencies.html)
 - no bytecode parsing
 - no runtime bytecode generation or manipulation
+- no thread locals
 - permissive license (MIT)
