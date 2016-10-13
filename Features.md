@@ -7,7 +7,7 @@
  - procedures with out parameters
  - functions with out parameters
  - database drivers that return `ResultSet`s
-- names for schemas, procedures and parameters can be supplied explicitly or derived if you have a naming convention
+- names for schemas, procedures and parameters can be supplied explicitly or [derived](Deriving-Names) if you have a naming convention
  - supports binding by parameter names
  - parameter names can be read from [source](https://docs.oracle.com/javase/tutorial/reflect/member/methodparameterreflection.html) (if you compile with `-parameters`)
 - supports primitive types
