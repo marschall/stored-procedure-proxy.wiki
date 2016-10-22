@@ -49,4 +49,6 @@ Note that JDBC requires that a type is always passed when registering an out par
 
 ### Names
 
-For in parameter names you can either or use the `@ParameterName` name annotation. For out parameters use the `name` attribute on the `@OutParameter` annotation. For functions binding the return value by name is generally not possible.
+For in parameter names you can either compile with [-parameters](https://docs.oracle.com/javase/tutorial/reflect/member/methodparameterreflection.html) and optionally use a `NamingStrategy` e.g. to perfix every parameter with `p_`. Or use the `@ParameterName` name annotation.
+
+For out parameters use the `name` attribute on the `@OutParameter` annotation. For functions binding the return value by name is generally not possible.
