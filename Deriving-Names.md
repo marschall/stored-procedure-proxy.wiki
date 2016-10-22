@@ -42,4 +42,4 @@ Demo demo = ProcedureCallerFactory.of(Demo.class, dataSource)
     .build();
 ```
 
-The `NamingStrategy` comes with implementations of common transformations but you can also implement you own.
+The `NamingStrategy` comes with implementations of common transformations and allows chaining but you can also implement you own.
