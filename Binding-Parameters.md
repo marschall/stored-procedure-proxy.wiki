@@ -48,3 +48,5 @@ If the default implementation is not sufficient a either a custom implementation
 Note that JDBC requires that a type is always passed when registering an out parameter.
 
 ### Names
+
+For in parameter names you can either or use the `@ParameterName` name annotation. For out parameters use the `name` attribute on the `@OutParameter` annotation. For functions binding the return value by name is generally not possible.
