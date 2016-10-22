@@ -3,6 +3,7 @@
  - works if there are hundreds of visible schemas
 - works with Oracle [PL/SQL packages](https://docs.oracle.com/database/121/LNPLS/packages.htm#LNPLS009)
 - works with DB2 [modules](https://www.ibm.com/support/knowledgecenter/SSEPGG_11.1.0/com.ibm.db2.luw.apdv.sqlpl.doc/doc/c0053740.htm)
+- supports extracting values from ref cursors
 - supports different ways of retrieving results
  - procedures with out parameters
  - functions with out parameters
