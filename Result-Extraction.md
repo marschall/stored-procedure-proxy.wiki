@@ -74,7 +74,7 @@ public interface DateProcedures {
 }
 
 // calling the stored procedure
-List<Year> leapYears = dateProcedures.getLeapYears((resultSet, index) -> {
+List<Year> leapYears = dateProcedures.getLeapYears((resultSet, rowNumber) -> {
   int century = resultSet.getInt("century");
   int decade = resultSet.getInt("decade");
   return Year.of(century * 100 + decade);
