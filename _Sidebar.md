@@ -5,6 +5,7 @@
  * [Factory Methods](Factory-Methods)
  * [Exception Translation](Exception-Translation)
  * [Object Lifetime](Object-Lifetime)
+ * [Binding Parameters](Binding-Parameters)
  * [Optional Parameters](Optional-Parameters)
  * [Dynamic Schema Names](Dynamic-Schema-Names)
  * [Fetch Size](Fetch-Size)
