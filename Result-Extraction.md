@@ -73,7 +73,12 @@ public interface DateProcedures {
 
 }
 
-dateProcedures.getLeapYears((resultSet, index) -> Year.of(resultSet.getInt("century") * 100 + resultSet.getInt("decade")));
+// calling the stored procedure
+dateProcedures.getLeapYears((resultSet, index) -> {
+  int century = resultSet.getInt("century");
+  int decade = resultSet.getInt("decade");
+  return Year.of(century * 100 + decade);
+});
 ```
 
 The `ValueExtractor` interface is equal in functionality to Spring-JDBC `RowMapper`.
