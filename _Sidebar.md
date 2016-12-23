@@ -10,6 +10,7 @@
  * [Dynamic Schema Names](Dynamic-Schema-Names)
  * [Fetch Size](Fetch-Size)
  * [Testing](Testing)
+ * [Arrays](Arrays)
 1. Integration
  * [Connection Pooling](Connection-Pooling)
  * [Transactions](Transactions)
