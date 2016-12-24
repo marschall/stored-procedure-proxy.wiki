@@ -24,7 +24,7 @@ public interface ComparisonExample {
 ```
 
 A couple of things to take node:
-- we give the method the same name as the stored procedure
+- we give the method the same name as the stored procedure, if that doesn't match see [Deriving Names](Deriving-Names)
 - we use primitive types to document that neither the argument nor the return value can be null
-- we use Java data types matching the SQL data types
-- we use `@OutParameter` to document the result is retrieved using an out parameter rather than a return value
+- we use Java data types matching the SQL data types, see [Binding Parameters](Binding-Parameters) for more information
+- we use `@OutParameter` to document the result is retrieved using an out parameter rather than a return value, see [Result Extraction](Result-Extraction) for more information
