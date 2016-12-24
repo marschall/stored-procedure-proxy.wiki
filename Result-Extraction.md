@@ -87,6 +87,6 @@ If the procedure uses out parameters then JDBC 4.2 is required to support this f
 
 MySQL [implicitly](https://stackoverflow.com/questions/273929/what-is-the-equivalent-of-oracle-s-ref-cursor-in-mysql-when-using-jdbc) supports ref cursors but not via out parameters. In this case simply leave out the `@OutParameter` and `@ReturnValue` annotations as the driver returns it as a `ResultSet`.
 
-## Arrays
+## Array
 
 SQL Arrays as return values are supported through Java Arrays, see the dedicated [Array Documentation](Arrays) for more information.
