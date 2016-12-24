@@ -10,6 +10,5 @@ The following features are not supported:
  * structs
  * user defined data types
  * record types
- * arrays
  * nested tables
  * …
