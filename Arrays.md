@@ -4,7 +4,7 @@ SQL Arrays are supported both as input and output parameters.
 
 If a method parameter is either either `Collection` subtype or primitive or reference [array](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html) (not `java.sql.Array`) we automatically map it to a SQL array.
 
-In order to create the array we need to know the name of the element type (see [Connection#createArrayOf](https://docs.oracle.com/javase/8/docs/api/java/sql/Connection.html#createArrayOf-java.lang.String-java.lang.Object:A-)). We use a default mapping of Java types to SQL standard types. For cases where this does not work for you you can either use the `@TypeName` annotation or implement the `TypeNameResolver` interface and register it using the `#withNamespaceNamingStrategy` method. For `Collection` subtype we recommend annotating the type parameter but annotating the parameter works as well.
+In order to create the array we need to know the name of the element type (see [Connection#createArrayOf](https://docs.oracle.com/javase/8/docs/api/java/sql/Connection.html#createArrayOf-java.lang.String-java.lang.Object:A-)). We use a default mapping of Java types to SQL standard types. For cases where this does not work for you you can either use the `@TypeName` annotation or implement the `TypeNameResolver` interface and register it using the `#withTypeNameResolver` method. For `Collection` subtype we recommend annotating the type parameter but annotating the parameter works as well.
 
 ```java
   @ReturnValue
@@ -12,6 +12,12 @@ In order to create the array we need to know the name of the element type (see [
 
   @OutParameter
   String sampleArrayArgumentArray(@TypeName("name-of-array-element-type") Integer[] ids);
+```
+
+```java
+ProcedureCallerFactory.of(inferfaceDeclaration, dataSource)
+    .withTypeNameResolver(parameter -> { /* implementation */ })
+    .build();
 ```
 
 We will call `Array#free` before the method returns.
@@ -38,7 +44,7 @@ First you need to all `#withOracleArrays` on the factory in order to enable Orac
 
 ```java
 ProcedureCallerFactory.of(inferfaceDeclaration, dataSource)
-    . withOracleArrays()
+    .withOracleArrays()
     .build();
 ```
 
