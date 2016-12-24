@@ -58,7 +58,11 @@ and finally call the stored procedure using a normal Java method invocation
 int result = procedures.plus1inout(1);
 ```
 
+This is all the setup you need, the project has no dependency outside of the JDK. The code can be used with Java EE, with Spring, in a plain Servlet environment or in a plain Java SE environment.
+
 ## Spring JDBC
+
+Spring JDBC offers three possible ways of how you can call a stored procedure.
 
 ### StoredProcedure
 
