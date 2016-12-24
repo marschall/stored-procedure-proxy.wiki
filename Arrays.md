@@ -4,13 +4,13 @@ SQL Arrays are supported both as input and output parameters.
 
 If a method parameter is either either `Collection` subtype or primitive or reference [array](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html) (not `java.sql.Array`) we automatically map it to a SQL array.
 
-In order to create the array we need to know the name of the element type (see [Connection#createArrayOf](https://docs.oracle.com/javase/8/docs/api/java/sql/Connection.html#createArrayOf-java.lang.String-java.lang.Object:A-)). We use a default mapping of Java types to SQL standard types. For cases where this does not work for you you can either use the `@TypeName` annotation or implement the `TypeNameResolver` interface and register it using the `#withNamespaceNamingStrategy` method. For `Collection` subtype we recommend annotation the type parameter but annotating the parameter works as well.
+In order to create the array we need to know the name of the element type (see [Connection#createArrayOf](https://docs.oracle.com/javase/8/docs/api/java/sql/Connection.html#createArrayOf-java.lang.String-java.lang.Object:A-)). We use a default mapping of Java types to SQL standard types. For cases where this does not work for you you can either use the `@TypeName` annotation or implement the `TypeNameResolver` interface and register it using the `#withNamespaceNamingStrategy` method. For `Collection` subtype we recommend annotating the type parameter but annotating the parameter works as well.
 
 ```java
   @ReturnValue
   String sampleArrayArgumentTypeParameter(List<@TypeName("name-of-array-element-type") Integer> ids);
 
-  @ReturnValue
+  @OutParameter
   String sampleArrayArgumentArray(@TypeName("name-of-array-element-type") Integer[] ids);
 ```
 
@@ -20,8 +20,28 @@ We will call `Array#free` before the method returns.
 
 Returning SQL arrays through out parameter or return values works much the same way, simply make your interface method return a Java primitive or reference [array](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html) (not `java.sql.Array`). As the driver creates the array there is no need to pass in the name of the element type.
 
+```java
+  @ReturnValue
+  Integer[] referenceArrayAsReturnValue();
+
+  @OutParameter
+  int[] primitiveArrayAsOutParameter();
+```
+
 We will call `Array#free` before the method returns.
 
 ## Oracle
 
 Arrays in Oracle are special because Oracle does not support anonymous arrays, Oracle only supports arrays as user defined types with a name.
+
+First you need to all `#withOracleArrays` on the factory in order to enable Oracle array support. In addition the Oracle driver classes need to be visible.
+
+```java
+ProcedureCallerFactory.of(inferfaceDeclaration, dataSource)
+    . withOracleArrays()
+    .build();
+```
+
+### Input
+
+For input arrays the `@TypeName` annotation or a `TypeNameResolver` need to be used. In this case the name will be the array type, not the element type. Therefore for `Collection` subtypes we recommend annotation the parameter rather than the type parameter.
