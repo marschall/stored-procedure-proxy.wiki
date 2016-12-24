@@ -8,10 +8,10 @@ In order to create the array we need to know the name of the element type (see [
 
 ```java
   @ReturnValue
-  String sampleArrayArgumentTypeParameter(List<@TypeName("name-of-array-element-type") Integer> ids);
+  void sampleArrayArgumentTypeParameter(List<@TypeName("name_of_array_element_type") Integer> ids);
 
   @OutParameter
-  String sampleArrayArgumentArray(@TypeName("name-of-array-element-type") Integer[] ids);
+  void sampleArrayArgumentArray(@TypeName("name_of_array_element_type") Integer[] ids);
 ```
 
 ```java
@@ -50,4 +50,24 @@ ProcedureCallerFactory.of(inferfaceDeclaration, dataSource)
 
 ### Input
 
-For input arrays the `@TypeName` annotation or a `TypeNameResolver` need to be used. In this case the name will be the array type, not the element type. Therefore for `Collection` subtypes we recommend annotation the parameter rather than the type parameter.
+For input arrays the `@TypeName` annotation or a `TypeNameResolver` need to be used. In this case the name will be the array type, not the element type. Therefore for `Collection` subtypes we recommend annotation the parameter rather than the type parameter but annotating the type parameter works as well.
+
+```java
+  @ReturnValue
+  void sampleArrayArgumentTypeParameter(@TypeName("name_of_oracle_array_type") List<Integer> ids);
+
+  @OutParameter
+  void sampleArrayArgumentArray(@TypeName("name_of_oracle_array_type") Integer[] ids);
+```
+
+### Output
+
+For output arrays the `typeName` attribute on `@OutParameter` or `@ReturnValue` needs to be set.
+
+```java
+  @ReturnValue(typeName = "name_of_oracle_array_type")
+  Integer[] referenceArrayAsReturnValue();
+
+  @OutParameter(typeName = "name_of_oracle_array_type")
+  int[] primitiveArrayAsOutParameter();
+```
