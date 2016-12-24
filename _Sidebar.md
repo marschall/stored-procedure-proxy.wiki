@@ -19,3 +19,4 @@
  * [Supported Types](Supported-Types)
  * [Not Supported](Not-Supported)
  * [Caveats](Caveats)
+1. [Comparison with other Frameworks](Comparison-with-other-frameworks)
