@@ -157,8 +157,7 @@ public interface UserRepository extends CrudRepository<User, Long> {
 }
 ```
 
-
-The second is 
+The second is simply using
 
 ```java
 public interface UserRepository extends CrudRepository<User, Long> {
