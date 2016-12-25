@@ -210,3 +210,18 @@ public interface UserRepository extends CrudRepository<User, Long> {
 Note that here the method is in a CrudRepository as well even though the stored procedure has no relation to a user.
 
 If the procedure is a function instead it needs to be called differently using a native query which is arguably bypassing JPA entirely.
+
+
+## JDBI
+
+[JDBI](http://jdbi.org) falls back to manual parameter registration for out parameters.
+
+```java
+OutParameters outParameters = handle.createCall("call plus1inout(?, ?);")
+        .bind(0, argument)
+        .registerOutParameter(1, Types.INTEGER)
+        .invoke();
+return outParameters.getInt(2);
+```
+
+Also notice the mixing of 0-based indices for input and 1-based indices for output.
