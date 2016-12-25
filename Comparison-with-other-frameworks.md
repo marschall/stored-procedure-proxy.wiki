@@ -110,7 +110,21 @@ return (Integer) results.get("res");
 
 ### JdbcTemplate
 
-Stored procedures can also be called using `JdbcTemplate `
+Stored procedures can also be called using `JdbcTemplate`
+
+```java
+    List<SqlParameter> parameters = Arrays.asList(
+            new SqlParameter("arg", Types.INTEGER),
+            new SqlOutParameter("res", Types.INTEGER));
+
+    Map<String, Object> results = this.jdbcOperations.call(con -> {
+        CallableStatement statement = con.prepareCall("{call plus1inout(?, ?)}");
+        statement.setInt(1, argument);
+        statement.registerOutParameter(2, Types.INTEGER);
+        return statement;
+        }, parameters);
+    return (Integer) results.get("res");
+```
 
 ## Spring Data JPA
 
