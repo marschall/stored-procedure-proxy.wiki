@@ -66,9 +66,51 @@ Spring JDBC offers three possible ways of how you can call a stored procedure.
 
 ### StoredProcedure
 
+Spring JDBC allows you to subclass `StoredProcedure` for calling a stored procedure.
+
+```java
+public class Plus1inout extends StoredProcedure {
+
+  Plus1inout(JdbcTemplate jdbcTemplate) {
+    super(jdbcTemplate, "plus1inout");
+    setFunction(false);
+    declareParameter(new SqlParameter("arg", Types.INTEGER));
+    declareParameter(new SqlOutParameter("res", Types.INTEGER));
+    compile();
+  }
+
+ int plus1inout(int arg) {
+    Map<String, Object> results = execute(arg);
+    return (Integer) results.get("res");
+  }
+
+}
+```
+
 ### GenericStoredProcedure
 
+Instead of subclassing you can also use `GenericStoredProcedure` directly. First you have to create and instance and configure it
+
+```java
+storedProcedure = new GenericStoredProcedure();
+storedProcedure.setDataSource(dataSource);
+storedProcedure.setSql("plus1inout");
+storedProcedure.setFunction(false);
+storedProcedure.declareParameter(new SqlParameter("arg", Types.INTEGER));
+storedProcedure.declareParameter(new SqlOutParameter("res", Types.INTEGER));
+storedProcedure.compile();
+```
+
+before you can call it
+
+```java
+Map<String, Object> results = this.storedProcedure.execute(arg);
+return (Integer) results.get("res");
+```
+
 ### JdbcTemplate
+
+Stored procedures can also be called using `JdbcTemplate `
 
 ## Spring Data JPA
 
