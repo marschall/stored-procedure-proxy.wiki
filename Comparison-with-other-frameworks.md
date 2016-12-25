@@ -126,9 +126,48 @@ Stored procedures can also be called using `JdbcTemplate`
     return (Integer) results.get("res");
 ```
 
+## JPA
+
+JPA give you two different ways to call a stored procedure. The first is to create a NamedQuery on an entity
+
+```java
+@Entity
+@NamedStoredProcedureQuery(name = "User.plus1", procedureName = "plus1inout", parameters = {
+		@StoredProcedureParameter(mode = ParameterMode.IN, name = "arg", type = Integer.class),
+		@StoredProcedureParameter(mode = ParameterMode.OUT, name = "res", type = Integer.class) })
+public class User {
+}
+```
+
+Which can be be called using the `EntityManager`
+
+```java
+StoredProcedureQuery proc = em.createNamedStoredProcedureQuery("User.plus1");
+
+proc.setParameter("arg", 1);
+proc.execute();
+
+return proc.getOutputParameterValue("res");
+```
+
+The other is to create a `StoredProcedureQuery` directly
+
+```java
+StoredProcedureQuery proc = em.createStoredProcedureQuery("plus1inout");
+proc.registerStoredProcedureParameter(1, Integer.class, ParameterMode.IN);
+proc.registerStoredProcedureParameter(2, Integer.class, ParameterMode.OUT);
+
+proc.setParameter(1, 1);
+proc.execute();
+
+return proc.getOutputParameterValue(2);
+```
+
+If the procedure is a function instead it needs to be called differently using a native query which is arguably bypassing JPA entirely.
+
 ## Spring Data JPA
 
-The full example can be found at [Spring Data JPA - JPA 2.1 example](https://github.com/spring-projects/spring-data-examples/tree/master/jpa/jpa21).
+The full example can be found at [Spring Data JPA - JPA 2.1 example](https://github.com/spring-projects/spring-data-examples/tree/master/jpa/jpa21). As Spring Data JPA is a layer upon JPA the options are very similar.
 
 Spring Data JPA offers two different ways of calling the stored procedure.
 
@@ -169,3 +208,5 @@ public interface UserRepository extends CrudRepository<User, Long> {
 ```
 
 Note that here the method is in a CrudRepository as well even though the stored procedure has no relation to a user.
+
+If the procedure is a function instead it needs to be called differently using a native query which is arguably bypassing JPA entirely.
