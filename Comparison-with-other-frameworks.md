@@ -71,3 +71,46 @@ Spring JDBC offers three possible ways of how you can call a stored procedure.
 ### JdbcTemplate
 
 ## Spring Data JPA
+
+The full example can be found at [Spring Data JPA - JPA 2.1 example](https://github.com/spring-projects/spring-data-examples/tree/master/jpa/jpa21).
+
+Spring Data JPA offers two different ways of calling the stored procedure.
+
+The first is close to JPA and requires defining the procedure using annotations on a JPA entity even though the stored procedure has no relation to an entity.
+
+```java
+@Entity
+@NamedStoredProcedureQuery(name = "User.plus1", procedureName = "plus1inout", parameters = {
+  @StoredProcedureParameter(mode = ParameterMode.IN, name = "arg", type = Integer.class),
+  @StoredProcedureParameter(mode = ParameterMode.OUT, name = "res", type = Integer.class) })
+public class User {
+
+}
+```
+
+Then the procedure can be called using a `CrudRepository`. 
+
+```java
+public interface UserRepository extends CrudRepository<User, Long> {
+
+  // Explicitly mapped to named stored procedure {@code User.plus1} in the {@link EntityManager}.
+  // By default, we would've try to find a procedure declaration named User.plus1BackedByOtherNamedStoredProcedure
+  @Procedure(name = "User.plus1")
+  Integer plus1BackedByOtherNamedStoredProcedure(@Param("arg") Integer arg);
+
+}
+```
+
+
+The second is 
+
+```java
+public interface UserRepository extends CrudRepository<User, Long> {
+
+  // Directly map the method to the stored procedure in the database (to avoid the annotation madness on your domain classes).
+  @Procedure
+  Integer plus1inout(Integer arg);
+}
+```
+
+Note that here the method is in a CrudRepository as well even though the stored procedure has no relation to a user.
