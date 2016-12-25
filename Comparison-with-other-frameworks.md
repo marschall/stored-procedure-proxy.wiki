@@ -62,7 +62,7 @@ This is all the setup you need, the project has no dependency outside of the JDK
 
 ## Spring JDBC
 
-Spring JDBC offers three possible ways of how you can call a stored procedure.
+Spring JDBC offers three possible ways of how you can call a stored procedure. All of them are more verbose than using JDBC directly if the Java 7 try-with-resources Statement is used. The only advantage they offer is they give a `DataAccessException` which is a `RuntimeException` so there is no need to deal with the checked `SQLException`.
 
 ### StoredProcedure
 
