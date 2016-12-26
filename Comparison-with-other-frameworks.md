@@ -224,4 +224,4 @@ OutParameters outParameters = handle.createCall("call plus1inout(?, ?);")
 return outParameters.getInt(2);
 ```
 
-Also notice the mixing of 0-based indices for input and 1-based indices for output.
+Also notice the [mixing](https://github.com/jdbi/jdbi/issues/643) of 0-based indices for input and 1-based indices for output.
