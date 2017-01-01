@@ -155,14 +155,14 @@ return proc.getOutputParameterValue("res");
 The other is to create a `StoredProcedureQuery` directly
 
 ```java
-StoredProcedureQuery proc = em.createStoredProcedureQuery("plus1inout");
-proc.registerStoredProcedureParameter(1, Integer.class, ParameterMode.IN);
-proc.registerStoredProcedureParameter(2, Integer.class, ParameterMode.OUT);
+StoredProcedureQuery query = em.createStoredProcedureQuery("plus1inout");
+query.registerStoredProcedureParameter(1, Integer.class, ParameterMode.IN);
+query.registerStoredProcedureParameter(2, Integer.class, ParameterMode.OUT);
 
-proc.setParameter(1, 1);
-proc.execute();
+query.setParameter(1, 1);
+query.execute();
 
-return (Integer) proc.getOutputParameterValue(2);
+return (Integer) query.getOutputParameterValue(2);
 ```
 
 The example is only a small improvement over straight JDBC, the biggest advantage is the checked `SQLException` is traded for an unchecked `PersistenceException`.
@@ -228,4 +228,4 @@ OutParameters outParameters = handle.createCall("call plus1inout(?, ?);")
 return outParameters.getInt(2);
 ```
 
-Also notice the [mixing](https://github.com/jdbi/jdbi/issues/643) of 0-based indices for input and 1-based indices for output.
+Also notice the [mixing](https://github.com/jdbi/jdbi/issues/643) of 0-based indices for input and 1-based indices for output which will be fixed in JDBI 2.
