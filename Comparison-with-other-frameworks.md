@@ -144,12 +144,12 @@ public class User {
 Which can be be called using the `EntityManager`
 
 ```java
-StoredProcedureQuery proc = em.createNamedStoredProcedureQuery("User.plus1");
+StoredProcedureQuery query = em.createNamedStoredProcedureQuery("User.plus1");
 
-proc.setParameter("arg", 1);
-proc.execute();
+query.setParameter("arg", 1);
+query.execute();
 
-return proc.getOutputParameterValue("res");
+return query.getOutputParameterValue("res");
 ```
 
 The other is to create a `StoredProcedureQuery` directly
