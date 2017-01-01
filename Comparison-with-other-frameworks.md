@@ -20,6 +20,8 @@ try (Connection connection = this.dataSource.getConnection();
     statement.setInt(1, argument);
     statement.registerOutParameter(2, Types.INTEGER);
 
+    statement.execute()
+
     return statement.getInt(2);
 }
 ```
@@ -160,8 +162,10 @@ proc.registerStoredProcedureParameter(2, Integer.class, ParameterMode.OUT);
 proc.setParameter(1, 1);
 proc.execute();
 
-return proc.getOutputParameterValue(2);
+return (Integer) proc.getOutputParameterValue(2);
 ```
+
+The example is only a small improvement over straight JDBC, the biggest advantage is the checked `SQLException` is traded for an unchecked `PersistenceException`.
 
 If the procedure is a function instead it needs to be called differently using a native query which is arguably bypassing JPA entirely.
 
