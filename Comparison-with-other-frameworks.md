@@ -250,3 +250,18 @@ return outParameters.getInt(2);
 ```
 
 Also notice the [mixing](https://github.com/jdbi/jdbi/issues/643) of 0-based indices for input and 1-based indices for output which will be fixed in JDBI 2.
+
+## Ebean
+
+[Ebean](http://ebean-orm.github.io) falls back to manual parameter registration for out parameters.
+
+```java
+String sql = "{call plus1inout(?,?)}";
+
+CallableSql callableSql = Ebean.createCallableSql(sql);
+callableSql.setParameter(1, arg);
+callableSql.registerOut(2, Types.INTEGER);
+
+Ebean.execute(callableSql);
+return (int) callableSql.getObject(2);
+```
