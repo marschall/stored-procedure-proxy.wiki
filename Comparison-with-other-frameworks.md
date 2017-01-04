@@ -64,7 +64,7 @@ This is all the setup you need, the project has no dependency outside of the JDK
 
 ## Spring JDBC
 
-Spring JDBC offers three possible ways of how you can call a stored procedure. All of them are more verbose than using JDBC directly if the Java 7 try-with-resources Statement is used. The only advantage they offer is they give a `DataAccessException` which is a `RuntimeException` so there is no need to deal with the checked `SQLException`.
+Spring JDBC offers four possible ways of how you can call a stored procedure. All of them are more verbose than using JDBC directly if the Java 7 try-with-resources Statement is used. The only advantage they offer is they give a `DataAccessException` which is a `RuntimeException` so there is no need to deal with the checked `SQLException`.
 
 ### StoredProcedure
 
@@ -107,6 +107,27 @@ before you can call it
 
 ```java
 Map<String, Object> results = this.storedProcedure.execute(arg);
+return (Integer) results.get("res");
+```
+
+### SimpleJdbcCall
+
+A `SimpleJdbcCall` can be instantiated similar to a `GenericStoredProcedure`.
+
+```java
+SimpleJdbcCall jdbcCall = new SimpleJdbcCall(getDataSource())
+            .withProcedureName("plus1inout")
+            .declareParameters( // required if you're not schema owner
+                    new SqlParameter("arg", Types.INTEGER),
+                    new SqlOutParameter("res", Types.INTEGER))
+            .withoutProcedureColumnMetaDataAccess(); // required if you're not schema owner
+jdbcCall.compile(); // for some reason is void
+```
+
+and the also be called similarly
+
+```java
+Map<String, Object> results = jdbcCall.execute(arg);
 return (Integer) results.get("res");
 ```
 
