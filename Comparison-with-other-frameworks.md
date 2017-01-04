@@ -10,6 +10,14 @@ END
 
 It is taken from the [Spring Data JPA - JPA 2.1 example](https://github.com/spring-projects/spring-data-examples/tree/master/jpa/jpa21) and uses HSQLDB syntax.
 
+ * [JDBC](#jdbc)
+ * [Stored Procedure Proxy](#stored-procedure-proxy)
+ * [Spring JDBC](#spring jdbc)
+ * [JPA](#jpa)
+ * [Spring Data JPA](#spring-data-jpa)
+ * [JDBI](#jdbi)
+ * [Ebean](#ebean)
+
 ## JDBC
 
 Using JDBC and the Java 7 [try-with-resources Statement](https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html) we can call the stored procedure like this:
