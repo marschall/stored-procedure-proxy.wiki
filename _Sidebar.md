@@ -13,6 +13,7 @@
  * [Arrays](Arrays)
 1. Integration
  * [Connection Pooling](Connection-Pooling)
+ * [Statement Caching](Statement-Caching)
  * [Transactions](Transactions)
 1. [Features](Features)
  * [Database Support](Database-Support)
