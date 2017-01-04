@@ -257,6 +257,8 @@ OutParameters outParameters = handle.createCall("call plus1inout(?, ?);")
 return outParameters.getInt(2);
 ```
 
+This is almost exactly like [JDBC](#jdbc) minus the checked exception.
+
 Also notice the [mixing](https://github.com/jdbi/jdbi/issues/643) of 0-based indices for input and 1-based indices for output which will be fixed in JDBI 2.
 
 ## Ebean
@@ -273,3 +275,5 @@ callableSql.registerOut(2, Types.INTEGER);
 Ebean.execute(callableSql);
 return (int) callableSql.getObject(2);
 ```
+
+This is almost exactly like [JDBC](#jdbc) minus the checked exception.
