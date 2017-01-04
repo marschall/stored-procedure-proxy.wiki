@@ -12,7 +12,7 @@ It is taken from the [Spring Data JPA - JPA 2.1 example](https://github.com/spri
 
  * [JDBC](#jdbc)
  * [Stored Procedure Proxy](#stored-procedure-proxy)
- * [Spring JDBC](#spring jdbc)
+ * [Spring JDBC](#spring-jdbc)
  * [JPA](#jpa)
  * [Spring Data JPA](#spring-data-jpa)
  * [JDBI](#jdbi)
