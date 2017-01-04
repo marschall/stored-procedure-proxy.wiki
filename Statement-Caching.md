@@ -1,0 +1,1 @@
+We do not perform statement caching, if you want perform statement you need to configure it in your database driver or connection pool.
