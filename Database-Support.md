@@ -2,7 +2,6 @@ In theory any database with a JDBC 4.1 or later driver is supported.
 
 In practice only the following databases have been tested:
 
-
 * Derby 10.13.1.1
 * H2 1.4.193
 * HSQLDB 2.3.3
@@ -30,7 +29,7 @@ In practice only the following databases have been tested:
 * JDBC 4.2 is not supported with the 12.1c or earlier driver so `OracleTypes.CURSOR` is required for ref cursors
 
 #### SQL Server
-* neither JDBC 4.1 nor JDBC 4.2 are fully supported, cursors don't work, other things probably don't work as well
+* neither JDBC 4.1 nor JDBC 4.2 are fully supported, cursors don't work, other things probably don't work as well, see bugs [#6](https://github.com/Microsoft/mssql-jdbc/issues/6) and [#98](https://github.com/Microsoft/mssql-jdbc/issues/98).
 
 #### Java 8 Date and Time API
 Driver support is hit and miss.
