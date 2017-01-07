@@ -8,7 +8,7 @@ END
 /;
 ```
 
-It is taken from the [Spring Data JPA - JPA 2.1 example](https://github.com/spring-projects/spring-data-examples/tree/master/jpa/jpa21) and uses HSQLDB syntax.
+It is taken from the [Spring Data JPA - JPA 2.1 example](https://github.com/spring-projects/spring-data-examples/tree/master/jpa/jpa21) and uses HSQLDB syntax. You can find the executable code in [stored-procedure-examples](https://github.com/marschall/stored-procedure-examples).
 
  * [JDBC](#jdbc)
  * [Stored Procedure Proxy](#stored-procedure-proxy)
