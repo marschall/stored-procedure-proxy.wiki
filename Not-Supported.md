@@ -11,4 +11,5 @@ The following features are not supported:
  * user defined data types
  * record types
  * nested tables
+ * table-valued parameters 
  * …
