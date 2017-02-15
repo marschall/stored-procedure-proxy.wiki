@@ -129,7 +129,6 @@ SimpleJdbcCall jdbcCall = new SimpleJdbcCall(getDataSource())
                     new SqlParameter("arg", Types.INTEGER),
                     new SqlOutParameter("res", Types.INTEGER))
             .withoutProcedureColumnMetaDataAccess(); // required if you're not schema owner
-jdbcCall.compile(); // for some reason is void
 ```
 
 and the also be called similarly
