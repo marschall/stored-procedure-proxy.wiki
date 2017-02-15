@@ -86,7 +86,6 @@ public class Plus1inout extends StoredProcedure {
     setFunction(false);
     declareParameter(new SqlParameter("arg", Types.INTEGER));
     declareParameter(new SqlOutParameter("res", Types.INTEGER));
-    compile();
   }
 
  int plus1inout(int arg) {
@@ -108,7 +107,6 @@ storedProcedure.setSql("plus1inout");
 storedProcedure.setFunction(false);
 storedProcedure.declareParameter(new SqlParameter("arg", Types.INTEGER));
 storedProcedure.declareParameter(new SqlOutParameter("res", Types.INTEGER));
-storedProcedure.compile();
 ```
 
 before you can call it
