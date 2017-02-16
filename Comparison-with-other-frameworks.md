@@ -153,6 +153,7 @@ Stored procedures can also be called using `JdbcTemplate`
         }, parameters);
     return (Integer) results.get("res");
 ```
+but parameters have to be registered twice.
 
 ## JPA
 
