@@ -182,11 +182,10 @@ return query.getOutputParameterValue("res");
 The other is to create a `StoredProcedureQuery` directly
 
 ```java
-StoredProcedureQuery query = em.createStoredProcedureQuery("plus1inout");
-query.registerStoredProcedureParameter(1, Integer.class, ParameterMode.IN);
-query.registerStoredProcedureParameter(2, Integer.class, ParameterMode.OUT);
-
-query.setParameter(1, 1);
+StoredProcedureQuery query = em.createStoredProcedureQuery("plus1inout")
+      .registerStoredProcedureParameter(1, Integer.class, ParameterMode.IN)
+      .registerStoredProcedureParameter(2, Integer.class, ParameterMode.OUT)
+      .setParameter(1, arg);
 query.execute();
 
 return (Integer) query.getOutputParameterValue(2);
