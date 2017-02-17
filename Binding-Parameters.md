@@ -42,6 +42,8 @@ The JDBC types are derived from Java types. The following default mapping is use
 | SQLXML             | `SQLXML`                  |
 | Boolean            | `BOOLEAN`                 |
 | boolean            | `BOOLEAN`                 |
+| Collection         | `ARRAY`                   |
+| array              | `ARRAY`                   |
 
 If the default implementation is not sufficient a either a custom implementation of `TypeMapper` and be passed or the `@ParameterType` annotation or the `type` attribute on the `@OutParameter` and `@ReturnValue` annotations can be used.
 
