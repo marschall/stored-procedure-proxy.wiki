@@ -17,6 +17,7 @@ It is taken from the [Spring Data JPA - JPA 2.1 example](https://github.com/spri
  * [Spring Data JPA](#spring-data-jpa)
  * [JDBI](#jdbi)
  * [Ebean](#ebean)
+ * [spwarp](#spwarp)
 
 ## JDBC
 
@@ -274,3 +275,25 @@ return (int) callableSql.getObject(2);
 ```
 
 This is almost exactly like [JDBC](#jdbc) minus the checked exception.
+
+## spwarp
+
+[spwarp](https://github.com/mhewedy/spwrap) is similar in sprit to stored-procedure-proxy. It also relies on a interface for stored procedure declaration but requires more annotation
+
+```java
+interface MathDAO {
+
+  @Scalar(INTEGER)
+  @StoredProc("plus1inout")
+  int plus1inout(@Param(INTEGER) int arg);
+}
+```
+
+
+Set up can be done with
+```java
+DAO dao = new DAO.Builder(this.getDataSource())
+        .config(new Config().useStatusFields(false))
+        .build();
+mathDao = dao.create(MathDAO.class);
+```
