@@ -278,7 +278,7 @@ This is almost exactly like [JDBC](#jdbc) minus the checked exception.
 
 ## spwarp
 
-[spwarp](https://github.com/mhewedy/spwrap) is similar in sprit to stored-procedure-proxy. It also relies on a interface for stored procedure declaration but requires more annotation
+[spwarp](https://github.com/mhewedy/spwrap) is similar in sprit to stored-procedure-proxy. It also relies on a interface for stored procedure declaration but requires more annotations
 
 ```java
 interface MathDAO {
