@@ -289,11 +289,17 @@ interface MathDAO {
 }
 ```
 
+An instance of the interface can be created with
 
-Set up can be done with
 ```java
 DAO dao = new DAO.Builder(this.getDataSource())
         .config(new Config().useStatusFields(false))
         .build();
 mathDao = dao.create(MathDAO.class);
+```
+
+the stored procedure can then be called like any Java method
+
+```java
+int result = mathDao.plus1inout(1);
 ```
