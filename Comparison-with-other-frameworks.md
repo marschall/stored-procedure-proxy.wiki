@@ -50,7 +50,7 @@ public interface ComparisonExample {
 }
 ```
 
-A couple of things to take node:
+A couple of things to take note:
 - we give the method the same name as the stored procedure, see [Deriving Names](Deriving-Names) for more information
 - we use primitive types to document that neither the argument nor the return value can be null
 - we use Java data types matching the SQL data types, see [Binding Parameters](Binding-Parameters) for more information, `Integer` would work just the same
