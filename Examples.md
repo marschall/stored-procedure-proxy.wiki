@@ -1,0 +1,1 @@
+To get a feel for the `stored-procedure-proxy` library have a look at the [Columbian Coffe](Columbian-Coffe) or find out how it [compares with other frameworks](Comparison-with-other-frameworks)
