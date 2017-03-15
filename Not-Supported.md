@@ -1,7 +1,6 @@
 The following features are not supported:
 
 * more than one out parameter
-* in out parameters
 * `java.util.Date` or `java.util.Calendar`, because JDBC doesn't support it
 * `BigInteger`, because JDBC doesn't support it
 * `ZonedDateTime`, because JDBC doesn't support it
