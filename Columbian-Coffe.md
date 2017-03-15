@@ -25,10 +25,10 @@ public interface Coffee {
 }
 ```
 
-The name of the interface can be chosen freely. We only have to make sure the `getSupplierOfCoffee` method name is mapped to `GET_SUPPLIER_OF_COFFEE` in SQL.
+If the inout parameter wasn't the last parameter we would have to configure the index by setting `@OutParameter(index=)`. The name of the interface can be chosen freely. We only have to make sure the `getSupplierOfCoffee` method name is mapped to `GET_SUPPLIER_OF_COFFEE` in SQL.
 
 ```java
-ProcedureCallerFactory.of(Coffee.class, this.dataSource)
+Coffee coffee = ProcedureCallerFactory.of(Coffee.class, this.dataSource)
     // getSupplierOfCoffee -> get_Supplier_Of_Coffee -> GET_SUPPLIER_OF_COFFEE
     .withProcedureNamingStrategy(NamingStrategy.snakeCase().thenUpperCase())
     .build();
@@ -68,3 +68,5 @@ This can be mapped fairly directly to Java.
   @InOutParameter
   BigDecimal raisePrice(String coffeeName, float maximumPercentage, BigDecimal newPrice);
 ```
+
+If the inout parameter wasn't the last parameter we would have to configure the index by setting `@InOutParameter(index=)`
