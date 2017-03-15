@@ -49,6 +49,32 @@ public interface TaxProcedures {
 }
 ```
 
+## InOut Parameter
+
+For stored procedures that use inout parameters use the `@InOutParameter` annotation.
+
+```java
+public interface TaxProcedures {
+
+  @InOutParameter
+  BigDecimal salesTax(BigDecimal subtotal);
+
+}
+```
+
+The inout parameter is assumed to be the last parameter of the stored procedure. If the inout parameter has a different index use the `index` attribute.
+
+```java
+public interface TaxProcedures {
+
+  @InOutParameter(index = 1) // JDBC indices are 1-based
+  BigDecimal salesTax(BigDecimal subtotal, String state);
+
+}
+```
+
+`@InOutParameter` allows to specify much less information than `@OutParameter` as the information is taken from the method [Parameters](Binding-Parameters).
+
 ## Ref Cursor
 
 If the stored procedure uses a ref cursor to return multiple values they can be collected into a `List`
