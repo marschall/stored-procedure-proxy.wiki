@@ -9,11 +9,11 @@ The first procedure is fairly simply and contains only a in and an out parameter
 ```sql
 create procedure GET_SUPPLIER_OF_COFFEE(IN coffeeName varchar(32), OUT supplierName varchar(40))
   begin
-    -- body
+    -- ...
   end;
 ```
 
-This can be mapped fairly directly to Java
+This can be mapped fairly directly to Java.
 
 ```java
 public interface Coffee {
@@ -36,21 +36,35 @@ ProcedureCallerFactory.of(Coffee.class, this.dataSource)
 
 ## RefCursor
 
-The second procedure 
+The second procedure uses a ref cursor to return a result set
 
 ```sql
+create procedure SHOW_SUPPLIERS()
+  begin
+    select SUP_NAME, COF_NAME
+    -- ...
+  end;
 ```
 
 ```java
+  List<CoffeeSupplier> showSuppliers(ValueExtractor<CoffeeSupplier> extractor);
 ```
 
 ## InOutParameter
 
-And the final procedure 
+The final procedure uses an inout parameter to return a result.
 
 ```sql
+create procedure RAISE_PRICE(IN coffeeName varchar(32), IN maximumPercentage float, INOUT newPrice numeric(10,2))
+  begin
+    main: BEGIN
+      -- ...
+  end;
 ```
 
+This can be mapped fairly directly to Java.
 
 ```java
+  @InOutParameter
+  BigDecimal raisePrice(String coffeeName, float maximumPercentage, BigDecimal newPrice);
 ```
