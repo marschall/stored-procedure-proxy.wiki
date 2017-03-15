@@ -24,6 +24,6 @@
    * [Not Supported](Not-Supported)
    * [Caveats](Caveats)
 
-1. [Comparison with other Frameworks](Comparison-with-other-frameworks)
-
-1. [Columbian Coffe](Columbian-Coffe)
+1. [Examples](Examples)
+   * [Columbian Coffe](Columbian-Coffe)
+   * [Comparison with other Frameworks](Comparison-with-other-frameworks)
