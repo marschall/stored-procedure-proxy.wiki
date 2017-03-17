@@ -25,7 +25,7 @@ public interface Coffee {
 }
 ```
 
-If the inout parameter wasn't the last parameter we would have to configure the index by setting `@OutParameter(index=)`. The name of the interface can be chosen freely. We only have to make sure the `getSupplierOfCoffee` method name is mapped to `GET_SUPPLIER_OF_COFFEE` in SQL.
+If the out parameter wasn't the last parameter we would have to configure the index by setting `@OutParameter(index=)`. The name of the interface can be chosen freely. We only have to make sure the `getSupplierOfCoffee` method name is mapped to `GET_SUPPLIER_OF_COFFEE` in SQL.
 
 ```java
 Coffee coffee = ProcedureCallerFactory.of(Coffee.class, this.dataSource)
