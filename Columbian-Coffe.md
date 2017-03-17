@@ -13,11 +13,10 @@ create procedure GET_SUPPLIER_OF_COFFEE(IN coffeeName varchar(32), OUT supplierN
   end;
 ```
 
-This can be mapped fairly directly to Java.
+This can be mapped fairly directly to Java. We create an interface to which we add a method for every stored procedure in Java
 
 ```java
 public interface Coffee {
-
 
   @OutParameter
   String getSupplierOfCoffee(String coffeeName);
@@ -25,7 +24,7 @@ public interface Coffee {
 }
 ```
 
-If the out parameter wasn't the last parameter we would have to configure the index by setting `@OutParameter(index=)`. The name of the interface can be chosen freely. We only have to make sure the `getSupplierOfCoffee` method name is mapped to `GET_SUPPLIER_OF_COFFEE` in SQL.
+The `@OutParameter` annotation signals that the result should be retrieved using an out parameter. If the out parameter wasn't the last parameter we would have to configure the index by setting `@OutParameter(index=)`. The name of the interface can be chosen freely. We only have to make sure the `getSupplierOfCoffee` method name is mapped to `GET_SUPPLIER_OF_COFFEE` in SQL.
 
 We can create an instance of the `Coffee` with the `ProcedureCallerFactory` class, it only needs a `DataSource` object. We customize the [naming strategy](Deriving-Names) so that we can use [camel case](https://en.wikipedia.org/wiki/Camel_case) in Java and [snake case](https://en.wikipedia.org/wiki/Snake_case) in SQL. Otherwise we would have to use snake case in Java or add another annotation to configure the SQL name of the procedure.
 
