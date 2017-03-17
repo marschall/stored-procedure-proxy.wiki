@@ -57,9 +57,9 @@ Three things to note here:
 
 * Since neither an out parameter nor an inout parameter nor a return value is used we do not need to add an annotation on how the result is retrieved. This relies on the driver returning a `ResultSet`.
 * `CoffeeSupplier` is a simple [data transfer object](https://en.wikipedia.org/wiki/Data_transfer_object) holding the name of the coffee supplier and the name of the coffee.
-* `ValueExtractor` takes a `ResultSet` as an argument and return a `CoffeeSupplier`, this is the same concept as a Spring JDBC [RowMapper](https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/jdbc/core/RowMapper.html) but without the index
+* `ValueExtractor` takes a `ResultSet` as an argument and returns a `CoffeeSupplier`, this is the same concept as a Spring JDBC [RowMapper](https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/jdbc/core/RowMapper.html) but without the index
 
-We can call the function like this
+We can call the function like this. Since `ValueExtractor` is a [functional interface](https://docs.oracle.com/javase/8/docs/api/java/lang/FunctionalInterface.html) we can use a [lambda expression](https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html)
 
 ```java
 cofffee.showSuppliers(rs ->
@@ -85,4 +85,4 @@ This can be mapped fairly directly to Java.
   BigDecimal raisePrice(String coffeeName, float maximumPercentage, BigDecimal newPrice);
 ```
 
-If the inout parameter wasn't the last parameter we would have to configure the index by setting `@InOutParameter(index=)`
+Note that unlike in the Oracle tutorial we use `BigDecimal` to represent `NUMERIC(10,2)`. If the inout parameter wasn't the last parameter we would have to configure the index by setting `@InOutParameter(index=)`.
