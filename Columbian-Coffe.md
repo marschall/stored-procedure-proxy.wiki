@@ -46,8 +46,22 @@ create procedure SHOW_SUPPLIERS()
   end;
 ```
 
+We can implement this like this
+
 ```java
   List<CoffeeSupplier> showSuppliers(ValueExtractor<CoffeeSupplier> extractor);
+```
+
+Two things to note here
+
+* `CoffeeSupplier` is a simple [data transfer object](https://en.wikipedia.org/wiki/Data_transfer_object) holding the name of the coffee supplier and the name of the coffee.
+* `ValueExtractor` takes a `ResultSet` as an argument and return a `CoffeeSupplier`, this is the same concept as a Spring JDBC [RowMapper](https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/jdbc/core/RowMapper.html) but without the index
+
+We can call the function like this
+
+```java
+cofffee.showSuppliers(rs ->
+    new CoffeeSupplier(rs.getString(1), rs.getString(2)))
 ```
 
 ## InOutParameter
