@@ -1,6 +1,6 @@
-The [Columbian Coffe](https://docs.oracle.com/javase/tutorial/jdbc/basics/storedprocedures.html) is a tutorial by Oracle on how to use JDBC and stored procedures. This is inspired by an spwrap [article](https://dzone.com/articles/using-spwrap-to-simplify-calling-stored-procedures) on how to use spwarp to for the example. The sources can be found in the [examples repository](https://github.com/marschall/stored-procedure-examples/tree/master/src/test/java/com/github/marschall/storedprocedureexamples/coffee).
+The [Columbian Coffe](https://docs.oracle.com/javase/tutorial/jdbc/basics/storedprocedures.html) is a tutorial by Oracle on how to use JDBC and stored procedures. This article is inspired by an spwrap [article](https://dzone.com/articles/using-spwrap-to-simplify-calling-stored-procedures) on how to use spwarp to for the example. The sources can be found in the [examples repository](https://github.com/marschall/stored-procedure-examples/tree/master/src/test/java/com/github/marschall/storedprocedureexamples/coffee). The only thing changed from the Oracle code was the removal of logging using `SELECT`.
 
-The example is fairly small and contains only three procedures.
+The Columbian Coffe example is fairly small and contains only three procedures.
 
 ## OutParameter
 
