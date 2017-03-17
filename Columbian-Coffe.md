@@ -4,7 +4,7 @@ The Columbian Coffe example is fairly small and contains only three procedures.
 
 ## OutParameter
 
-The first procedure is fairly simply and contains only a in and an out parameter
+The first procedure is fairly simple and contains only one in and one out parameter
 
 ```sql
 create procedure GET_SUPPLIER_OF_COFFEE(IN coffeeName varchar(32), OUT supplierName varchar(40))
