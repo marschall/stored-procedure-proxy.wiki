@@ -53,8 +53,9 @@ We can implement this like this
   List<CoffeeSupplier> showSuppliers(ValueExtractor<CoffeeSupplier> extractor);
 ```
 
-Two things to note here
+Three things to note here:
 
+* Since neither an out parameter nor an inout parameter nor a return value is used we do not need to add an annotation on how the result is retrieved. This relies on the driver returning a `ResultSet`.
 * `CoffeeSupplier` is a simple [data transfer object](https://en.wikipedia.org/wiki/Data_transfer_object) holding the name of the coffee supplier and the name of the coffee.
 * `ValueExtractor` takes a `ResultSet` as an argument and return a `CoffeeSupplier`, this is the same concept as a Spring JDBC [RowMapper](https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/jdbc/core/RowMapper.html) but without the index
 
