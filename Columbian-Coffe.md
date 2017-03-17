@@ -1,4 +1,4 @@
-The [Columbian Coffe](https://docs.oracle.com/javase/tutorial/jdbc/basics/storedprocedures.html) is a tutorial by Oracle on how to use JDBC and stored procedures. This article is inspired by an spwrap [article](https://dzone.com/articles/using-spwrap-to-simplify-calling-stored-procedures) on how to use spwarp to for the example. The sources can be found in the [examples repository](https://github.com/marschall/stored-procedure-examples/tree/master/src/test/java/com/github/marschall/storedprocedureexamples/coffee). The only thing changed from the Oracle code was the removal of logging using `SELECT`.
+The [Columbian Coffe](https://docs.oracle.com/javase/tutorial/jdbc/basics/storedprocedures.html) is a tutorial by Oracle on how to use JDBC and stored procedures. This article is inspired by an spwrap [article](https://dzone.com/articles/using-spwrap-to-simplify-calling-stored-procedures) on how to use spwarp instead of the code from the example.
 
 The Columbian Coffe example is fairly small and contains only three procedures.
 
@@ -87,3 +87,5 @@ This can be mapped fairly directly to Java.
 
 The `@OutParameter` annotation signals that the result should be retrieved using an out parameter. If the inout parameter wasn't the last parameter we would have to configure the index by setting `@InOutParameter(index=)`.
 Note that unlike in the Oracle tutorial we use `BigDecimal` to represent `NUMERIC(10,2)` instead of `float` since `NUMERIC` is an exact, fixed-point data type.
+
+The sources from this article can be found in the [examples repository](https://github.com/marschall/stored-procedure-examples/tree/master/src/test/java/com/github/marschall/storedprocedureexamples/coffee). The only thing changed from the Oracle code was the removal of logging using `SELECT`.
