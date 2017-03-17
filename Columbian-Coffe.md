@@ -85,4 +85,5 @@ This can be mapped fairly directly to Java.
   BigDecimal raisePrice(String coffeeName, float maximumPercentage, BigDecimal newPrice);
 ```
 
-Note that unlike in the Oracle tutorial we use `BigDecimal` to represent `NUMERIC(10,2)`. If the inout parameter wasn't the last parameter we would have to configure the index by setting `@InOutParameter(index=)`.
+The `@OutParameter` annotation signals that the result should be retrieved using an out parameter. If the inout parameter wasn't the last parameter we would have to configure the index by setting `@InOutParameter(index=)`.
+Note that unlike in the Oracle tutorial we use `BigDecimal` to represent `NUMERIC(10,2)` instead of `float` since `NUMERIC` is an exact, fixed-point data type.
