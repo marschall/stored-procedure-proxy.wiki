@@ -27,8 +27,10 @@ public interface Coffee {
 
 If the out parameter wasn't the last parameter we would have to configure the index by setting `@OutParameter(index=)`. The name of the interface can be chosen freely. We only have to make sure the `getSupplierOfCoffee` method name is mapped to `GET_SUPPLIER_OF_COFFEE` in SQL.
 
+We can create an instance of the `Coffee` with the `ProcedureCallerFactory` class, it only needs a `DataSource` object. We customize the [naming strategy](Deriving-Names) so that we can use [camel case](https://en.wikipedia.org/wiki/Camel_case) in Java and [snake case](https://en.wikipedia.org/wiki/Snake_case) in SQL. Otherwise we would have to use snake case in Java or add another annotation to configure the SQL name of the procedure.
+
 ```java
-Coffee coffee = ProcedureCallerFactory.of(Coffee.class, this.dataSource)
+Coffee coffee = ProcedureCallerFactory.of(Coffee.class, dataSource)
     // getSupplierOfCoffee -> get_Supplier_Of_Coffee -> GET_SUPPLIER_OF_COFFEE
     .withProcedureNamingStrategy(NamingStrategy.snakeCase().thenUpperCase())
     .build();
