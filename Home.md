@@ -1,4 +1,4 @@
-To call a stored procedure you need to do two things:
+The purpose of the stored-procedure-proxy library is to make calling SQL stored procedures from Java easy and type safe. To call a stored procedure you need to do two things:
 
 1. create an interface that represents the stored procedures you want to call
 1. create and instance of the interface
