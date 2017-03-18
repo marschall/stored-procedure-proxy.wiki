@@ -6,9 +6,9 @@ The following features are not supported:
 * `ZonedDateTime`, because JDBC doesn't support it
 * default methods, because Java interface proxies get called for default methods as well and there is no way to call the original default method
 * advanced data types like
- * structs
- * user defined data types
- * record types
- * nested tables
- * table-valued parameters 
- * …
+  * structs
+  * user defined data types
+  * record types
+  * nested tables
+  * table-valued parameters 
+  * …
