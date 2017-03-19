@@ -30,5 +30,5 @@ Or you can use a mocking framework like [Mockito](http://mockito.org)
 
 ```java
 TaxProcedures procedures = mock(TaxProcedures.class);
-when(any()).thenReturn(new BigDecimal("6.01"));
+when(procedures.salesTax(any())).thenReturn(new BigDecimal("6.01"));
 ```
