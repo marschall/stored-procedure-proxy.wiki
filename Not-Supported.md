@@ -5,6 +5,7 @@ The following features are not supported:
 * `BigInteger`, because JDBC doesn't support it
 * `ZonedDateTime`, because JDBC doesn't support it
 * default methods, because Java interface proxies get called for default methods as well and there is no way to call the original default method
+* generating interfaces from an existing database schema
 * advanced data types like
   * structs
   * user defined data types
