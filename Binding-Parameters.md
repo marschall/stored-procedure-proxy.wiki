@@ -57,7 +57,7 @@ For out parameters use the `name` attribute on the `@OutParameter` annotation. F
 
 ### Oracle Booleans
 
-Boolean in Oracle have to be mapped to [OracleTypes#PLSQL_BOOLEAN](https://docs.oracle.com/database/122/JAJDB/oracle/jdbc/OracleTypes.html#PLSQL_BOOLEAN)
+Booleans in Oracle have to be mapped to [OracleTypes#PLSQL_BOOLEAN](https://docs.oracle.com/database/122/JAJDB/oracle/jdbc/OracleTypes.html#PLSQL_BOOLEAN)
 
 You can either do this explicitly
 
