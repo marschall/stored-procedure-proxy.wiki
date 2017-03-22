@@ -13,6 +13,7 @@
    * [Testing](Testing)
    * [Arrays](Arrays)
    * [Binding Oracle Booleans](Binding-Oracle-Booleans)
+   * [Oracle Packages](Oracle-Packages)
 
 1. Integration
    * [Connection Pooling](Connection-Pooling)
