@@ -12,6 +12,7 @@
    * [Fetch Size](Fetch-Size)
    * [Testing](Testing)
    * [Arrays](Arrays)
+   * [Binding Oracle Booleans](Binding-Oracle-Booleans)
 
 1. Integration
    * [Connection Pooling](Connection-Pooling)
