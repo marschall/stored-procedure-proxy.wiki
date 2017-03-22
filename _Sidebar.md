@@ -24,6 +24,7 @@
 1. [Features](Features)
    * [Database Support](Database-Support)
    * [Supported Types](Supported-Types)
+   * [Oracle Support](Oracle-Support)
    * [Not Supported](Not-Supported)
    * [Caveats](Caveats)
 
