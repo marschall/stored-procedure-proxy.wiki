@@ -55,9 +55,9 @@ For in parameter names you can either compile with [-parameters](https://docs.or
 
 For out parameters use the `name` attribute on the `@OutParameter` annotation. For functions binding the return value by name is generally not possible.
 
-### Oracle Booleans
+### Oracle PL/SQL Booleans
 
-Booleans in Oracle have to be mapped to [OracleTypes#PLSQL_BOOLEAN](https://docs.oracle.com/database/122/JAJDB/oracle/jdbc/OracleTypes.html#PLSQL_BOOLEAN)
+PL/SQL Booleans in oracle have to be mapped to [OracleTypes#PLSQL_BOOLEAN](https://docs.oracle.com/database/122/JAJDB/oracle/jdbc/OracleTypes.html#PLSQL_BOOLEAN).
 
 You can either do this explicitly
 
