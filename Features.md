@@ -1,21 +1,21 @@
 - avoids JDBC metadata access
- - works if the database user is not the schema owner
- - works if there are hundreds of visible schemas
+  - works if the database user is not the schema owner
+  - works if there are hundreds of visible schemas
 - works with Oracle [PL/SQL packages](https://docs.oracle.com/database/121/LNPLS/packages.htm#LNPLS009)
 - works with DB2 [modules](https://www.ibm.com/support/knowledgecenter/SSEPGG_11.1.0/com.ibm.db2.luw.apdv.sqlpl.doc/doc/c0053740.htm)
 - supports extracting values from ref cursors
 - supports different ways of retrieving results
- - procedures with out parameters
- - functions with out parameters
- - database drivers that return `ResultSet`s
+  - procedures with out parameters
+  - functions with out parameters
+  - database drivers that return `ResultSet`s
 - names for schemas, procedures and parameters can be supplied explicitly or [derived](Deriving-Names) if you have a naming convention
- - supports binding by parameter names
- - parameter names can be read from [source](https://docs.oracle.com/javase/tutorial/reflect/member/methodparameterreflection.html) (if you compile with `-parameters`)
+  - supports binding by parameter names
+  - parameter names can be read from [source](https://docs.oracle.com/javase/tutorial/reflect/member/methodparameterreflection.html) (if you compile with `-parameters`)
 - supports primitive types
 - supports SQL arrays
- - supports Oracle SQL arrays
+  - supports Oracle SQL arrays
 - supports Java 8 [Date and Time API](https://docs.oracle.com/javase/8/docs/api/java/time/package-summary.html)
- - if the driver supports it
+  - if the driver supports it
 - does reflection only once per method and caches the meta data for future calls
 - interfaces can be mocked or stubbed easily for [tests](Testing) that don't require database access
 - allows controlling the [fetch size](Fetch Size) for procedures that return `ResultSet`s (eg. ref cursors)
