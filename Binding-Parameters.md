@@ -74,3 +74,5 @@ procedure = ProcedureCallerFactory.of(OracleProcedures.class, dataSource)
     .withOracleTypeMapper() // withOracleExtensions() enables all extensions
     .build();
 ```
+
+This requires at least the 12.2c JDBC driver, if you check the [interoperability matrix](http://www.oracle.com/technetwork/database/features/jdbc/index.html) the 12.2c driver can be used with the 11.2g database.
