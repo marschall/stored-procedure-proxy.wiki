@@ -65,7 +65,7 @@ You can either do this explicitly
 void booleanFunction(@ParameterType(oracle.jdbc.OracleTypes.PLSQL_BOOLEAN) boolean input);
 ```
 
-or by calling `#withOracleTypeMapper()` or `#withOracleExtensions()` on the `ProcedureCallerFactory`. Unfortunately we have no way of telling PL/SQL booleans and "regular" booleans (numbers) apart so use this only if you don't mix them.
+or by calling `#withOracleTypeMapper()` or `#withOracleExtensions()` on the `ProcedureCallerFactory`. Unfortunately we have no way of telling PL/SQL booleans and SQL booleans (0/1) apart so use this only if you don't mix them.
 
 In both cases the type has to be passed to the parameter registration by calling `#withParameterRegistration(ParameterRegistration.INDEX_AND_TYPE)`
 
