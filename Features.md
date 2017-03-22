@@ -19,7 +19,7 @@
 - supports Java 8 [Date and Time API](https://docs.oracle.com/javase/8/docs/api/java/time/package-summary.html) (if the driver supports it)
 - does reflection only once per method and caches the meta data for future calls
 - interfaces can be mocked or stubbed easily for [tests](Testing) that don't require database access
-- allows controlling the [fetch size](Fetch Size) for procedures that return `ResultSet`s (eg. ref cursors)
+- allows controlling the [fetch size](Fetch-Size) for procedures that return `ResultSet`s (eg. ref cursors)
 - integrates with Spring but does not require Spring
 - no dependencies, Spring is merely an [optional dependency](https://maven.apache.org/guides/introduction/introduction-to-optional-and-excludes-dependencies.html)
 - no bytecode parsing
