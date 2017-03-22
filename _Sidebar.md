@@ -18,6 +18,7 @@
    * [Connection Pooling](Connection-Pooling)
    * [Statement Caching](Statement-Caching)
    * [Transactions](Transactions)
+   * [Spring](Spring)
 
 1. [Features](Features)
    * [Database Support](Database-Support)
