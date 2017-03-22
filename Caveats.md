@@ -1,2 +1,2 @@
 - uses [@Annotations](http://www.annotatiomania.com)
-- requires some knowledge about how the database driver handles calls
+- requires some knowledge about how the database driver details like how results are returned
