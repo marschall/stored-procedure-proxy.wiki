@@ -1,0 +1,1 @@
+The library integrates well with Spring. If we detect Spring to be present we use [Spring exception translation](Exception-Translation) and will throw a Spring `DataAccessException`. We recommend setting up the proxies as singleton [Spring beans](Object-Lifetime).
