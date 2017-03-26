@@ -24,14 +24,14 @@ public interface Taxes {
 }
 ```
 
-you can enable package support with
+you enable package support with
 ```java
 ProcedureCallerFactory.of(Taxes.clas, dataSource)
     .withNamespace()
     .build();
 ```
 
-If you decided to go with a `NamingStrategy` instead of the annotation
+If you decided to go with a `NamingStrategy` instead of the annotation you enable package support and configure the `NamingStrategy` with
 ```java
 ProcedureCallerFactory.of(Taxes.clas, dataSource)
     .withNamespaceNamingStrategy(NamingStrategy.lowerCase().thenPrefix("p_"))
