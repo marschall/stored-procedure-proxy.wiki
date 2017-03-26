@@ -10,9 +10,9 @@ public interface Taxes {
 }
 ```
 
-If we assume the package is called `p_taxes` we can either use a [naming strategy](Deriving-Names) or annotate the interface with `@Namespace`.
+If we assume both procedures are in the same package called `p_taxes` we can either use a [naming strategy](Deriving-Names) or annotate the interface with `@Namespace`.
 
-If you annotate the interface
+If we annotate the interface
 ```java
 @Namespace("p_taxes")
 public interface Taxes {
@@ -24,14 +24,14 @@ public interface Taxes {
 }
 ```
 
-you enable package support with
+we enable package support with
 ```java
 ProcedureCallerFactory.of(Taxes.clas, dataSource)
     .withNamespace()
     .build();
 ```
 
-If you decided to go with a `NamingStrategy` instead of the annotation you enable package support and configure the `NamingStrategy` with
+If we decided to go with a `NamingStrategy` instead of the annotation we enable package support and configure the `NamingStrategy` with
 ```java
 ProcedureCallerFactory.of(Taxes.clas, dataSource)
     .withNamespaceNamingStrategy(NamingStrategy.lowerCase().thenPrefix("p_"))
