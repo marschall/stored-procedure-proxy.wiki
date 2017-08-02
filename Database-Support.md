@@ -27,6 +27,7 @@ In practice only the following databases have been tested:
 
 #### Oracle
 * JDBC 4.2 is not supported with the 12.1c or earlier driver so `OracleTypes.CURSOR` is required for ref cursors
+* the 12.2c driver is required for PL/SQL boolean support
 
 #### SQL Server
 * mssql-jdbc 6.3.0 or later is recommend
