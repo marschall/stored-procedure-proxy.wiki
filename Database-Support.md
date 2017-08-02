@@ -30,6 +30,7 @@ In practice only the following databases have been tested:
 
 #### SQL Server
 * mssql-jdbc 6.3.0 or later is recommend
+* ref cursors are only supported server side, not client side
 
 #### Java 8 Date and Time API
 Driver support is hit and miss.
