@@ -29,7 +29,7 @@ In practice only the following databases have been tested:
 * JDBC 4.2 is not supported with the 12.1c or earlier driver so `OracleTypes.CURSOR` is required for ref cursors
 
 #### SQL Server
-* neither JDBC 4.1 nor JDBC 4.2 are fully supported, cursors don't work, see bugs [#6](https://github.com/Microsoft/mssql-jdbc/issues/6) and [#98](https://github.com/Microsoft/mssql-jdbc/issues/98).
+* mssql-jdbc 6.3.0 or later is recommend
 
 #### Java 8 Date and Time API
 Driver support is hit and miss.
