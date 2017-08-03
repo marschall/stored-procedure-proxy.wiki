@@ -3,14 +3,16 @@ In theory any database with a JDBC 4.1 or later driver is supported.
 In practice only the following databases have been tested:
 
 * Derby 10.13.1.1
-* H2 1.4.193
-* HSQLDB 2.3.3
-* MySQL 5.7 with the 6.0.5 driver
+* H2 1.4.196
+* HSQLDB 2.4.0
+* MySQL 5.7 with the 6.0.6 driver
 * Oracle 12.1c with the 12.1c driver
-* PostgreS 9.6 with the 9.4.1212 driver
-* SQL Server 2016 with the 6.1.0 driver
+* PostgreS 9.6 with the 42.1.4 driver
+* SQL Server 2016 with the 6.3.0 preview driver
 
 ### Caveats
+
+In general we recommend using the latest JDBC drivers from your vendor.
 
 #### H2
 * does not support out parameters, use either `@ReturnValue` or no annotation at all
