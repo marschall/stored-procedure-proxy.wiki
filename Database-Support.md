@@ -3,6 +3,7 @@ In theory any database with a JDBC 4.1 or later driver is supported.
 In practice only the following databases have been tested:
 
 * Derby 10.13.1.1
+* Firebird 3.0.2 with the jaybird 3.0.1 driver
 * H2 1.4.196
 * HSQLDB 2.4.0
 * MySQL 5.7 with the 6.0.6 driver
@@ -13,6 +14,9 @@ In practice only the following databases have been tested:
 ### Caveats
 
 In general we recommend using the latest JDBC drivers from your vendor.
+
+#### Firebird
+* `@OutParameter`, `@ReturnValue` or no annotation at all, all of them work
 
 #### H2
 * does not support out parameters, use either `@ReturnValue` or no annotation at all
