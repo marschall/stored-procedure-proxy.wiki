@@ -6,6 +6,7 @@ In practice only the following databases have been tested:
 * Firebird 3.0.2 with the jaybird 3.0.1 driver
 * H2 1.4.196
 * HSQLDB 2.4.0
+* MariaDB 10.3 with the 2.1.0 driver
 * MySQL 5.7 with the 6.0.6 driver
 * Oracle 12.1c with the 12.1c driver
 * PostgreS 9.6 with the 42.1.4 driver
@@ -27,6 +28,9 @@ In general we recommend using the latest JDBC drivers from your vendor.
 
 #### Postgres
 * pgjdbc 9.4.1210 or later is recommended
+
+#### MariaDB
+* ref cursors only work if you use neither `@OutParameter` nor `@ReturnValue`
 
 #### MySQL
 * ref cursors only work if you use neither `@OutParameter` nor `@ReturnValue`
