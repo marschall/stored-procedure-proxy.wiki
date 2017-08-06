@@ -26,9 +26,6 @@ In general we recommend using the latest JDBC drivers from your vendor.
 #### HSQLDB
 * functions do not support out parameters, do not use `@ReturnValue`, use no annotation at all
 
-#### Postgres
-* pgjdbc 9.4.1210 or later is recommended
-
 #### MariaDB
 * ref cursors only work if you use neither `@OutParameter` nor `@ReturnValue`
 
@@ -38,6 +35,9 @@ In general we recommend using the latest JDBC drivers from your vendor.
 #### Oracle
 * JDBC 4.2 is not supported with the 12.1c or earlier driver so `OracleTypes.CURSOR` is required for ref cursors
 * the 12.2c driver is required for PL/SQL boolean support
+
+#### Postgres
+* pgjdbc 9.4.1210 or later is recommended
 
 #### SQL Server
 * mssql-jdbc 6.3.0 or later is recommend
