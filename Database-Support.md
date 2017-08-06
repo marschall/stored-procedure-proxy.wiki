@@ -12,7 +12,7 @@ In practice only the following databases have been tested:
 * PostgreS 9.6 with the 42.1.4 driver
 * SQL Server 2016 with the 6.3.0 preview driver
 
-### Caveats
+### Notes
 
 In general we recommend using the latest JDBC drivers from your vendor.
 
