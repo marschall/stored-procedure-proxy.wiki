@@ -38,6 +38,7 @@ In general we recommend using the latest JDBC drivers from your vendor.
 
 #### Postgres
 * pgjdbc 9.4.1210 or later is recommended
+* ref cursors may not support fetchSize util https://github.com/pgjdbc/pgjdbc/pull/925 is fixed
 
 #### SQL Server
 * mssql-jdbc 6.3.0 or later is recommend
