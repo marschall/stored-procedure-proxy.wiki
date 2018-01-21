@@ -243,21 +243,19 @@ Note that here the method is in a CrudRepository as well even though the stored 
 If the procedure is a function instead it needs to be called differently using a native query which is arguably bypassing JPA entirely.
 
 
-## JDBI
+## JDBI 3
 
 [JDBI](http://jdbi.org) falls back to manual parameter registration for out parameters.
 
 ```java
-OutParameters outParameters = handle.createCall("call plus1inout(?, ?);")
-        .bind(0, argument)
+OutParameters outParameters = this.handle.createCall("call plus1inout(?, ?);")
+        .bind(0, arg)
         .registerOutParameter(1, Types.INTEGER)
         .invoke();
-return outParameters.getInt(2);
+return outParameters.getInt(1);
 ```
 
 This is almost exactly like [JDBC](#jdbc) minus the checked exception.
-
-Also notice the [mixing](https://github.com/jdbi/jdbi/issues/643) of 0-based indices for input and 1-based indices for output which will be fixed in JDBI 2.
 
 ## Ebean
 
