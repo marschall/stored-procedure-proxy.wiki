@@ -9,7 +9,7 @@ In practice only the following databases have been tested:
 * MariaDB 10.3 with the 2.2.1 driver
 * MySQL 5.7 with the 6.0.6 driver
 * Oracle 12.1c with the 12.1c driver
-* PostgreS 9.6 with the 42.2.0 driver
+* PostgreS 10.1 with the 42.2.0 driver
 * SQL Server 2016 with the 6.3.6 preview driver
 
 ### Notes
