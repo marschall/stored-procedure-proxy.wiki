@@ -2,15 +2,15 @@ In theory any database with a JDBC 4.1 or later driver is supported.
 
 In practice only the following databases have been tested:
 
-* Derby 10.13.1.1
-* Firebird 3.0.2 with the jaybird 3.0.1 driver
+* Derby 10.14.1.0
+* Firebird 3.0.2 with the jaybird 3.0.4 driver
 * H2 1.4.196
 * HSQLDB 2.4.0
-* MariaDB 10.3 with the 2.1.0 driver
+* MariaDB 10.3 with the 2.2.1 driver
 * MySQL 5.7 with the 6.0.6 driver
 * Oracle 12.1c with the 12.1c driver
-* PostgreS 9.6 with the 42.1.4 driver
-* SQL Server 2016 with the 6.3.0 preview driver
+* PostgreS 9.6 with the 42.2.0 driver
+* SQL Server 2016 with the 6.3.6 preview driver
 
 ### Notes
 
