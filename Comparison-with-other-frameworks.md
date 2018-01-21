@@ -243,7 +243,7 @@ Note that here the method is in a CrudRepository as well even though the stored 
 If the procedure is a function instead it needs to be called differently using a native query which is arguably bypassing JPA entirely.
 
 
-## JDBI 3
+## JDBI
 
 [JDBI](http://jdbi.org) falls back to manual parameter registration for out parameters.
 
