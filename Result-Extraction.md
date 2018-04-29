@@ -113,6 +113,32 @@ If the procedure uses out parameters then JDBC 4.2 is required to support this f
 
 MySQL [implicitly](https://stackoverflow.com/questions/273929/what-is-the-equivalent-of-oracle-s-ref-cursor-in-mysql-when-using-jdbc) supports ref cursors but not via out parameters. In this case simply leave out the `@OutParameter` and `@ReturnValue` annotations as the driver returns it as a `ResultSet`.
 
+Starting with version 0.10.0 of the library when you are on Java 9 or later you can write the `RowMapper` in a default method in the interface.
+
+```java
+public interface DateProcedures {
+
+  @OutParameter
+  List<Year> getLeapYears(ValueExtractor<Year> extractor);
+
+  // just a convenience method, so no annotations
+  default List<Year> getLeapYears() {
+    return this.getLeapYears((resultSet, rowNumber) -> {
+      int century = resultSet.getInt("century");
+      int decade = resultSet.getInt("decade");
+      return Year.of(century * 100 + decade);
+    });
+  }
+
+}
+```
+
+Then you can simply call the default method.
+
+```java
+List<Year> leapYears = dateProcedures.getLeapYears();
+```
+
 ## Array
 
 SQL Arrays as return values are supported through Java Arrays, see the dedicated [Array Documentation](Arrays) for more information.
