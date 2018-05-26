@@ -69,3 +69,15 @@ For output arrays the `typeName` attribute on `@OutParameter` or `@ReturnValue` 
   @OutParameter(typeName = "name_of_oracle_array_type")
   int[] primitiveArrayAsOutParameter();
 ```
+
+## PostgreS
+
+Starting with version 42.2.0 of pgjdbc and version 0.11 of this library proprietary [driver extensions](https://jdbc.postgresql.org/documentation/head/arrays.html) can be used to bind [primitive arrays](https://github.com/pgjdbc/pgjdbc/pull/887) more efficiently.
+
+First you need to all `#withPostgresArrays` on the factory in order to enable PostgreS array support. In addition the PostgreS driver classes need to be visible.
+
+```java
+ProcedureCallerFactory.of(inferfaceDeclaration, dataSource)
+    .withPostgresArrays()
+    .build();
+```
