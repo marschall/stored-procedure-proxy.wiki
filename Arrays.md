@@ -45,6 +45,11 @@ ProcedureCallerFactory.of(inferfaceDeclaration, dataSource)
     .withOracleArrays()
     .build();
 ```
+Note that only top level types can be used as [PL/SQL Package Types can only be used in SELECT](https://blog.aregger.io/2019/08/07/plsql_package_types_in_jdbc/) statements.
+
+```sql
+CREATE OR REPLACE TYPE MY_ARRAY_TYPE IS TABLE OF NUMBER(8);
+```
 
 ### Input
 
@@ -63,10 +68,10 @@ For input arrays the `@TypeName` annotation or a `TypeNameResolver` need to be u
 For output arrays the `typeName` attribute on `@OutParameter` or `@ReturnValue` needs to be set.
 
 ```java
-  @ReturnValue(typeName = "name_of_oracle_array_type", type = Types.ARRAY)
+  @ReturnValue(typeName = "name_of_oracle_array_type")
   Integer[] referenceArrayAsReturnValue();
 
-  @OutParameter(typeName = "name_of_oracle_array_type", type = Types.ARRAY)
+  @OutParameter(typeName = "name_of_oracle_array_type")
   int[] primitiveArrayAsOutParameter();
 ```
 
