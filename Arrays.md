@@ -63,10 +63,10 @@ For input arrays the `@TypeName` annotation or a `TypeNameResolver` need to be u
 For output arrays the `typeName` attribute on `@OutParameter` or `@ReturnValue` needs to be set.
 
 ```java
-  @ReturnValue(typeName = "name_of_oracle_array_type")
+  @ReturnValue(typeName = "name_of_oracle_array_type", type = Types.ARRAY)
   Integer[] referenceArrayAsReturnValue();
 
-  @OutParameter(typeName = "name_of_oracle_array_type")
+  @OutParameter(typeName = "name_of_oracle_array_type", type = Types.ARRAY)
   int[] primitiveArrayAsOutParameter();
 ```
 
