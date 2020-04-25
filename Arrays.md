@@ -48,7 +48,7 @@ ProcedureCallerFactory.of(inferfaceDeclaration, dataSource)
 Note that only top level types can be used as [PL/SQL Package Types can only be used in SELECT](https://blog.aregger.io/2019/08/07/plsql_package_types_in_jdbc/) statements.
 
 ```sql
-CREATE OR REPLACE TYPE MY_ARRAY_TYPE IS TABLE OF NUMBER(8);
+CREATE OR REPLACE TYPE NAME_OF_ORACLE_ARRAY_TYPE IS TABLE OF NUMBER(8);
 ```
 
 ### Input
@@ -57,10 +57,10 @@ For input arrays the `@TypeName` annotation or a `TypeNameResolver` need to be u
 
 ```java
   @ReturnValue
-  void sampleArrayArgumentTypeParameter(@TypeName("name_of_oracle_array_type") List<Integer> ids);
+  void sampleArrayArgumentTypeParameter(@TypeName("NAME_OF_ORACLE_ARRAY_TYPE") List<Integer> ids);
 
   @OutParameter
-  void sampleArrayArgumentArray(@TypeName("name_of_oracle_array_type") Integer[] ids);
+  void sampleArrayArgumentArray(@TypeName("NAME_OF_ORACLE_ARRAY_TYPE") Integer[] ids);
 ```
 
 ### Output
@@ -68,10 +68,10 @@ For input arrays the `@TypeName` annotation or a `TypeNameResolver` need to be u
 For output arrays the `typeName` attribute on `@OutParameter` or `@ReturnValue` needs to be set.
 
 ```java
-  @ReturnValue(typeName = "name_of_oracle_array_type")
+  @ReturnValue(typeName = "NAME_OF_ORACLE_ARRAY_TYPE")
   Integer[] referenceArrayAsReturnValue();
 
-  @OutParameter(typeName = "name_of_oracle_array_type")
+  @OutParameter(typeName = "NAME_OF_ORACLE_ARRAY_TYPE")
   int[] primitiveArrayAsOutParameter();
 ```
 
