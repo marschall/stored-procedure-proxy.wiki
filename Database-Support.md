@@ -2,15 +2,16 @@ In theory any database with a JDBC 4.1 or later driver is supported.
 
 In practice only the following databases have been tested:
 
-* Derby 10.14.2.0
-* Firebird 3.0.2 with the jaybird 3.0.4 driver
-* H2 1.4.197
-* HSQLDB 2.4.1
-* MariaDB 10.3 with the 2.2.1 driver
-* MySQL 5.7 with the 6.0.6 driver
-* Oracle 12.1c with the 12.1c driver
-* PostgreS 10.1 with the 42.2.0 driver
-* SQL Server 2016 with the 6.3.6 preview driver
+* DB2 LUW 11.5.0.0
+* Derby 10.15.1.3
+* Firebird 3.0.4 with the jaybird 4.0.0 driver
+* H2 1.4.200
+* HSQLDB 2.5.0
+* MariaDB 10.4 with the 2.6.0 driver
+* MySQL 8.0 with the 8.0.19 driver
+* Oracle 19.3.0.0c with the 19.3.0.0c driver
+* PostgreS 12.2 with the 42.2.12 driver
+* SQL Server 2019 with the 8.2.2 driver
 
 ### Notes
 
@@ -45,4 +46,4 @@ In general we recommend using the latest JDBC drivers from your vendor.
 * ref cursors are only supported server side, not client side
 
 #### Java 8 Date and Time API
-Driver support is hit and miss.
+Driver support is quite good except for DB2.
