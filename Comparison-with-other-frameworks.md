@@ -17,6 +17,7 @@ It is taken from the [Spring Data JPA - JPA 2.1 example](https://github.com/spri
  * [Spring Data JPA](#spring-data-jpa)
  * [JDBI](#jdbi)
  * [Ebean](#ebean)
+ * [sql2o](#sql2o)
  * [spwarp](#spwarp)
 
 ## JDBC
