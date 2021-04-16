@@ -274,6 +274,23 @@ return (int) callableSql.getObject(2);
 
 This is almost exactly like [JDBC](#jdbc) minus the checked exception.
 
+## Sql2o
+
+[sql2o](https://www.sql2o.org/) hasn't really support for stored procedures and requires transforming them to a generic `SELECT`.
+
+```java
+String sql =
+        "declare @outputParam as INTEGER " +
+        "exec plus1inout @inputParam = :arg, @outputParam = @outputParam OUTPUT " +
+        "select @outputParam as myval";
+
+try (Connection connection = this.sql2o.open()) {
+  return connection.createQuery(sql)
+                   .addParameter("arg", arg)
+                   .executeScalar(Integer.class);
+}
+```
+
 ## spwarp
 
 [spwarp](https://github.com/mhewedy/spwrap) is similar in sprit to stored-procedure-proxy. It also relies on a interface for stored procedure declaration but requires more annotations
