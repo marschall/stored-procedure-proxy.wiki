@@ -264,11 +264,11 @@ This is almost exactly like [JDBC](#jdbc) minus the checked exception.
 ```java
 String sql = "{call plus1inout(?,?)}";
 
-CallableSql callableSql = Ebean.createCallableSql(sql);
+CallableSql callableSql = database.createCallableSql(sql);
 callableSql.setParameter(1, arg);
 callableSql.registerOut(2, Types.INTEGER);
 
-Ebean.execute(callableSql);
+database.execute(callableSql);
 return (int) callableSql.getObject(2);
 ```
 
